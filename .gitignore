@@ -1,0 +1,18 @@
+# Archivos de Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Archivos de Angular
+node_modules/
+dist/
+*.log
+
+# Archivos del sistema
+Thumbs.db
+*.DS_Store
+
+# Configuración temporal
+*.vsidx

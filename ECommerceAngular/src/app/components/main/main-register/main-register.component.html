@@ -1,0 +1,65 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+          <h3 class="text-center mb-4 fw-bold text-primary">
+            <i class="bi bi-person-plus-fill me-2"></i> Registro de Cliente
+          </h3>
+
+          <form [formGroup]="form" (ngSubmit)="register()">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Nombre</label>
+              <input type="text" formControlName="nombre" class="form-control" placeholder="Ingresa tu nombre"
+                [ngClass]="{'is-invalid': hasError('nombre','required') || hasError('nombre','minlength')}" />
+              <div class="invalid-feedback" *ngIf="hasError('nombre','required')">
+                El nombre es obligatorio.
+              </div>
+              <div class="invalid-feedback" *ngIf="hasError('nombre','minlength')">
+                Mínimo 3 caracteres.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Apellidos</label>
+              <input type="text" formControlName="apellidos" class="form-control" placeholder="Ingresa tus apellidos"
+                [ngClass]="{'is-invalid': hasError('apellidos','required') || hasError('apellidos','minlength')}" />
+              <div class="invalid-feedback" *ngIf="hasError('apellidos','required')">
+                Los apellidos son obligatorios.
+              </div>
+              <div class="invalid-feedback" *ngIf="hasError('apellidos','minlength')">
+                Mínimo 5 caracteres.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Dirección</label>
+              <input type="text" formControlName="direccion" class="form-control" placeholder="Ingresa tu dirección"
+                [ngClass]="{'is-invalid': hasError('direccion','required') || hasError('direccion','minlength')}" />
+              <div class="invalid-feedback" *ngIf="hasError('direccion','required')">
+                La dirección es obligatoria.
+              </div>
+              <div class="invalid-feedback" *ngIf="hasError('direccion','minlength')">
+                Mínimo 10 caracteres.
+              </div>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary btn-lg rounded-3" [disabled]="loading">
+                <span *ngIf="!loading">Registrar</span>
+                <span *ngIf="loading">
+                  <i class="spinner-border spinner-border-sm me-2"></i> Registrando...
+                </span>
+              </button>
+            </div>
+          </form>
+
+          <div *ngIf="message" class="alert mt-4 text-center"
+            [ngClass]="{'alert-success': message.includes('correctamente'), 'alert-danger': message.includes('Error')}">
+            {{ message }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

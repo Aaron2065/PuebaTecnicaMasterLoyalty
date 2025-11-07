@@ -1,0 +1,25 @@
+<div class="container my-5">
+  <h2 class="text-center mb-4 text-primary fw-bold">Nuestras Sucursales</h2>
+
+  <div *ngIf="loading" class="text-center text-muted py-5">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-2">Cargando tiendas...</p>
+  </div>
+
+  <div class="row g-4" *ngIf="!loading">
+    <div class="col-md-4" *ngFor="let tienda of tiendas">
+      <div class="card tienda-card shadow-sm border-0 h-100">
+        <img
+          src="https://png.pngtree.com/png-clipart/20231003/original/pngtree-shop-cartoon-illustration-png-image_13083136.png"
+          class="card-img-top" alt="Tienda">
+        <div class="card-body text-center">
+          <h5 class="card-title text-primary fw-bold">{{ tienda.sucursal }}</h5>
+          <p class="card-text text-muted">{{ tienda.direccion }}</p>
+          <button class="btn btn-primary rounded-pill px-4" (click)="verArticulos(tienda)">
+            Ver artículos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

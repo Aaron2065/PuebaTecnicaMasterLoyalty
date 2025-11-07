@@ -1,0 +1,32 @@
+<div class="container my-5">
+    <h2 class="text-center mb-4 text-primary fw-bold">Artículos disponibles</h2>
+
+    <div *ngIf="loading" class="text-center text-muted py-5">
+        <div class="spinner-border text-primary"></div>
+        <p class="mt-2">Cargando artículos...</p>
+    </div>
+
+    <div class="row g-4" *ngIf="!loading && articulos.length > 0">
+        <div class="col-md-3 col-sm-6" *ngFor="let articulo of articulos">
+            <div class="card articulo-card shadow-sm border-0 h-100">
+                <img [src]="articulo.imagen ? ('data:image/jpeg;base64,' + articulo.imagen) : 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png'"
+                    class="card-img-top" alt="Artículo" />
+
+                <div class="card-body text-center">
+                    <h6 class="card-title fw-bold text-primary">{{ articulo.descripcion }}</h6>
+                    <p class="text-muted mb-1">Código: {{ articulo.codigo }}</p>
+                    <p class="fw-semibold text-success mb-3">
+                        {{ articulo.precio | currency:'MXN':'symbol' }}
+                    </p>
+                    <button class="btn btn-primary rounded-pill px-4" (click)="agregarAlCarrito(articulo)">
+                        <i class="bi bi-cart-plus me-1"></i> Agregar al carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="!loading && articulos.length === 0" class="text-center text-muted py-5">
+        <p>No hay artículos disponibles en esta tienda.</p>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="container my-5">
+  <h2 class="text-center text-primary fw-bold mb-4">Tu carrito</h2>
+
+  <div *ngIf="loading" class="text-center text-muted py-5">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-2">Cargando artículos...</p>
+  </div>
+
+  <div *ngIf="!loading && articulos.length === 0" class="text-center text-muted py-5">
+    <p>No tienes artículos en tu carrito.</p>
+  </div>
+
+  <div *ngIf="!loading && articulos.length > 0">
+    <div class="row g-3">
+      <div class="col-6 col-md-3 col-lg-2" *ngFor="let articulo of articulos">
+        <div class="card articulo-card shadow-sm border-0 h-100 text-center">
+          <img
+            [src]="articulo.imagen ? ('data:image/jpeg;base64,' + articulo.imagen) : 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png'"
+            class="card-img-top img-fluid p-2" alt="Artículo" />
+          <div class="card-body p-2">
+            <h6 class="fw-bold text-primary small mb-1">{{ articulo.articuloDescripcion }}</h6>
+            <p class="text-success fw-semibold mb-1 small">
+              {{ articulo.precio | currency:'MXN':'symbol' }}
+            </p>
+            <button class="btn btn-outline-danger btn-sm rounded-pill w-100"
+              (click)="eliminarArticulo(articulo.articuloId)">
+              <i class="bi bi-trash3-fill me-1"></i> Eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-4">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <h5 class="fw-bold text-primary mb-0">
+        Total: {{ total | currency:'MXN':'symbol' }}
+      </h5>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-outline-danger px-3 rounded-pill fw-semibold" (click)="eliminarTodos()">
+          <i class="bi bi-x-circle me-2"></i> Vaciar carrito
+        </button>
+
+        <button class="btn btn-success px-4 rounded-pill fw-semibold" (click)="finalizarCompra()">
+          <i class="bi bi-bag-check-fill me-2"></i> Finalizar compra
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
